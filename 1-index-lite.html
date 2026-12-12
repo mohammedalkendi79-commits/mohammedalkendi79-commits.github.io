@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محمد بارحمة — مصمم UX/UI</title>
+<meta name="description" content="محمد بارحمة، مصمم تجربة وواجهة المستخدم في مكة المكرمة. أعمال مختارة: مسار، إعادة تصميم مودل، UXMinds، ونموذج تقرير سنوي.">
+<meta name="theme-color" content="#0B0B0F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="محمد بارحمة — مصمم UX/UI">
+<meta property="og:description" content="تصميم تجربة وواجهة المستخدم والهوية البصرية. أعمال مختارة ونقل كفالة.">
+<meta property="og:locale" content="ar_SA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 208 128'%3E%3Cpath d='M0 116L0 104L3 111C7 119 10 124 15 126L18 128L9 128L0 128Z' fill='%23C2A14D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B0B0F; --ink-2:#101017; --ink-3:#15151E;
+  --paper:#F5F5F7; --soft:#C7C7CE; --muted:#8E8E9B;
+  --gold:#C2A14D; --gold-2:#E4D2A0; --gold-3:#9A7E36;
+  --line:rgba(245,245,247,.11); --line-2:rgba(245,245,247,.07);
+  --gold-line:rgba(194,161,77,.34);
+  --wrap:1180px; --pad:clamp(20px,4vw,40px);
+  --t-display:clamp(32px,5vw,58px);
+  --t-h2:clamp(24px,3vw,34px);
+  --t-h3:clamp(19px,2vw,23px);
+  --mono:'Space Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --latin:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --ar:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--ar);
+  font-size:17px;line-height:1.85;font-weight:400;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+p{margin:0}
+::selection{background:rgba(194,161,77,.28)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;inset-inline-start:-9999px;top:8px;z-index:99;background:var(--gold);color:#0B0B0F;padding:10px 16px;border-radius:8px;font-weight:600}
+.skip:focus{inset-inline-start:12px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;letter-spacing:.1em}
+.latin{font-family:var(--latin);direction:ltr;unicode-bidi:isolate}
+/* grain + glow */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 460px at 78% -8%,rgba(194,161,77,.10),transparent 70%),
+             radial-gradient(700px 400px at 8% 4%,rgba(245,245,247,.045),transparent 70%)}
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(11,11,15,.82);backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line-2)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:18px;height:68px}
+.brand{display:inline-flex;align-items:center;gap:11px;min-width:0}
+.brand svg{height:26px;width:auto;color:var(--gold);flex:none}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-family:var(--latin);font-weight:600;font-size:14.5px;letter-spacing:.14em;direction:ltr}
+.brand-role{font-family:var(--mono);font-size:8.6px;letter-spacing:.15em;color:var(--muted);direction:ltr}
+.nav{display:flex;align-items:center;gap:22px;font-size:14.5px;color:var(--soft)}
+.nav a{position:relative;padding-block:6px;transition:color .2s ease}
+.nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--gold);
+  transform:scaleX(0);transform-origin:right;transition:transform .22s ease}
+.nav a:hover{color:var(--paper)}
+.nav a:hover::after{transform:scaleX(1)}
+.lang{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;background:rgba(245,245,247,.02)}
+.lang button{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);background:none;border:0;
+  padding:5px 10px;border-radius:999px;cursor:pointer;transition:color .18s,background .18s}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#0B0B0F;font-weight:400}
+/* hero */
+.hero{padding-block:clamp(36px,5.4vw,72px) clamp(20px,2.6vw,32px);position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,5vw,64px);align-items:center}
+.kicker{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-size:11.5px;font-weight:600;
+  letter-spacing:.16em;color:var(--gold-2);font-family:var(--mono);direction:ltr}
+.kicker .rule{display:block;width:34px;height:1px;background:var(--gold);flex:none;opacity:.8}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(194,161,77,.16);flex:none}
+h1{font-size:var(--t-display);line-height:1.22;letter-spacing:-.02em;margin-bottom:22px;max-width:26ch}
+h1 em{font-style:normal;color:var(--gold-2)}
+.hero-sub{font-size:clamp(16px,1.5vw,18px);line-height:1.9;color:var(--soft);max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;font-size:14.5px;font-weight:600;
+  border:1px solid var(--line);transition:transform .18s ease,background .18s ease,border-color .18s ease,color .18s ease}
+.btn svg{width:15px;height:15px;flex:none}
+.btn-gold{background:var(--gold);color:#0B0B0F;border-color:var(--gold)}
+.btn-gold:hover{background:var(--gold-2);border-color:var(--gold-2);transform:translateY(-2px)}
+.btn-ghost:hover{border-color:var(--gold-line);color:var(--gold-2);transform:translateY(-2px)}
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:32px;font-size:12.5px;color:var(--muted)}
+.hero-meta .sep{width:1px;height:12px;background:var(--line);flex:none}
+.hero-meta b{color:var(--soft);font-weight:500}
+/* specimen panel */
+.spec{position:relative;aspect-ratio:1/1.12;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  display:grid;place-items:center;background:linear-gradient(165deg,#13131B 0%,#0D0D13 60%,#101018 100%)}
+.spec::before{content:"";position:absolute;inset:0;
+  background-image:repeating-linear-gradient(to bottom,rgba(194,161,77,.16) 0 1px,transparent 1px 20%)}
+.spec::after{content:"";position:absolute;width:74%;aspect-ratio:1;border-radius:50%;border:1px solid var(--gold);
+  opacity:.22;inset-inline-start:-28%;bottom:-30%}
+.spec-mark{position:relative;z-index:1;width:56%;color:var(--gold);filter:drop-shadow(0 0 40px rgba(194,161,77,.18))}
+.spec-tag{position:absolute;top:14px;inset-inline-end:16px;z-index:2;font-family:var(--mono);font-size:9.5px;
+  letter-spacing:.18em;color:var(--gold-3);direction:ltr}
+.spec-cap{position:absolute;bottom:13px;inset-inline-start:16px;z-index:2;font-family:var(--mono);font-size:8.8px;
+  letter-spacing:.13em;color:var(--muted);direction:ltr;text-transform:uppercase;max-width:70%}
+.spec-cap2{position:absolute;top:14px;inset-inline-start:16px;z-index:2;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--muted);direction:ltr}
+/* section shell */
+section{position:relative;z-index:1}
+.sec{padding-block:clamp(38px,5vw,62px)}
+.sec + .sec{border-top:1px solid var(--line-2)}
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:clamp(22px,3vw,34px)}
+.sec-num{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);flex:none;direction:ltr}
+.sec-label{font-size:11.5px;font-weight:600;letter-spacing:.16em;color:var(--soft);white-space:nowrap;font-family:var(--mono);direction:ltr}
+.sec-line{flex:1;height:1px;background:linear-gradient(to left,var(--line),transparent)}
+.sec-note{font-size:13px;color:var(--muted);max-width:62ch;margin-top:-18px;margin-bottom:34px}
+[dir="rtl"] .blk-k,[dir="rtl"] .fact-k,[dir="rtl"] .tl-y{text-align:right}
+[dir="rtl"] .kicker{flex-direction:row-reverse}
+/* status band */
+.status{border:1px solid var(--gold-line);border-radius:16px;padding:clamp(24px,3.4vw,40px);
+  background:linear-gradient(135deg,rgba(194,161,77,.075),rgba(194,161,77,.015) 55%,transparent)}
+.status-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3.4vw,44px);align-items:start}
+.status h2{font-size:var(--t-h2);letter-spacing:-.015em}
+.status h2 span{color:var(--gold-2)}
+.status p{font-size:15.5px;line-height:1.95;color:var(--soft)}
+.status p + p{margin-top:12px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.fact-k{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;color:var(--muted);margin-bottom:6px;direction:ltr}
+.fact-v{font-size:14px;font-weight:600;color:var(--paper)}
+/* work */
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(24px,4vw,56px);
+  padding-block:clamp(30px,4vw,48px);border-top:1px solid var(--line-2);align-items:start}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj-top{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.proj-idx{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;direction:ltr}
+.proj-kind{font-family:var(--mono);font-size:9.6px;letter-spacing:.16em;color:var(--muted);direction:ltr;margin-inline-start:auto}
+.proj h3{font-size:var(--t-h3);margin-bottom:6px}
+.proj-role{font-size:12.8px;color:var(--gold-3);margin-bottom:18px}
+.blk + .blk{margin-top:16px}
+.blk-k{font-family:var(--mono);font-size:9.4px;letter-spacing:.17em;color:var(--muted);margin-bottom:5px;direction:ltr}
+.blk p{font-size:14.6px;line-height:1.9;color:var(--soft)}
+.blk ul{margin:0;padding-inline-start:18px;font-size:14.6px;line-height:1.9;color:var(--soft)}
+.blk li::marker{color:var(--gold)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.tag{font-family:var(--mono);font-size:9.6px;letter-spacing:.1em;color:var(--soft);border:1px solid var(--line);
+  border-radius:999px;padding:4px 10px;direction:ltr}
+.tiny{font-size:11.6px;color:var(--muted);margin-top:12px;line-height:1.8}
+/* feature project */
+.proj-feat{display:block}
+.feat-head{max-width:64ch}
+.shot.feat{margin-top:24px}
+.feat-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,3.4vw,48px);margin-top:26px}
+@media (max-width:820px){.feat-cols{grid-template-columns:1fr}}
+/* media */
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ink-2);position:relative}
+.shot img{width:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.02)}
+.shot-cap{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin-top:10px}
+.shot-cap::before{content:"";width:14px;height:1px;background:var(--gold);opacity:.7;flex:none}
+/* process panel */
+.proc{border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.4vw,26px);background:var(--ink-2)}
+.proc-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line-2)}
+.proc-h .mono{font-size:9.6px;color:var(--gold-3);letter-spacing:.16em}
+.proc-h .n{font-size:10px;color:var(--muted);font-family:var(--mono);direction:ltr}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:10px;align-items:center;padding-block:11px}
+.row + .row{border-top:1px dashed rgba(245,245,247,.08)}
+.row .q{font-size:13.2px;color:var(--soft);line-height:1.7}
+.row .a{font-size:13.2px;color:var(--paper);line-height:1.7;font-weight:500}
+.row .arrow{color:var(--gold);font-family:var(--mono);font-size:13px;text-align:center;direction:ltr}
+/* palette strip */
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:12px}
+.pal div{height:52px;display:flex;align-items:flex-end;padding:7px 8px;font-family:var(--mono);font-size:8.4px;letter-spacing:.06em;direction:ltr}
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(26px,4vw,56px)}
+.about p{font-size:15.6px;line-height:1.95;color:var(--soft)}
+.about p + p{margin-top:14px}
+.principles{display:grid;gap:0;border-top:1px solid var(--line-2)}
+.pr{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding-block:16px;border-bottom:1px solid var(--line-2)}
+.pr .n{font-family:var(--mono);font-size:10.5px;color:var(--gold);letter-spacing:.1em;direction:ltr;padding-top:3px}
+.pr b{display:block;font-size:14.6px;font-weight:600;margin-bottom:3px}
+.pr span{font-size:13.6px;color:var(--muted);line-height:1.8}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.kv dt{font-family:var(--mono);font-size:9.6px;letter-spacing:.15em;color:var(--muted);padding-top:4px;direction:ltr}
+.kv dd{margin:0;font-size:14px;color:var(--soft);line-height:1.8}
+/* timeline */
+.tl{display:grid;gap:0;margin-top:30px;border-top:1px solid var(--line-2)}
+.tl-row{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;padding-block:13px;border-bottom:1px solid var(--line-2);align-items:baseline}
+.tl-y{font-family:var(--mono);font-size:10.5px;color:var(--gold);letter-spacing:.08em;direction:ltr}
+.tl-t{font-size:13.8px;color:var(--soft);line-height:1.75}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(26px,4vw,56px);align-items:start}
+.contact h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.02em;margin-bottom:14px}
+.contact p.lead{font-size:16px;color:var(--soft);max-width:40ch}
+.links{display:grid;gap:0;border-top:1px solid var(--line)}
+.link{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:17px;border-bottom:1px solid var(--line);
+  transition:padding-inline-start .2s ease,color .2s ease}
+.link:hover{padding-inline-start:6px;color:var(--gold-2)}
+.link-k{font-family:var(--mono);font-size:9.6px;letter-spacing:.15em;color:var(--muted);direction:ltr}
+.link-v{font-size:15px;font-weight:500;direction:ltr;unicode-bidi:isolate;font-family:var(--latin)}
+.link-v.ar{direction:rtl;font-family:var(--ar)}
+.link svg{width:14px;height:14px;color:var(--gold);flex:none;opacity:.8}
+[dir="rtl"] .link svg{transform:scaleX(-1)}
+/* footer */
+footer{border-top:1px solid var(--line-2);padding-block:34px;position:relative;z-index:1}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot-brand{display:flex;align-items:center;gap:10px}
+.foot-brand svg{height:22px;color:var(--gold)}
+.foot-brand span{font-family:var(--latin);font-size:12.5px;letter-spacing:.16em;direction:ltr;color:var(--soft)}
+.foot small{font-size:11.8px;color:var(--muted)}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .shot img,.btn{transition:none}
+}
+/* responsive */
+@media (max-width:980px){
+  .hero-grid,.status-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-grid{gap:34px}
+  .spec{aspect-ratio:16/10;max-width:520px}
+  .spec-mark{width:34%}
+  .proj{grid-template-columns:1fr;gap:26px}
+  .contact{grid-template-columns:1fr}
+  .nav{display:none}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .row{grid-template-columns:1fr;gap:7px;padding-block:13px}
+  .row .arrow{display:none}
+  .row .q{color:var(--muted)}
+  .row .a{padding-inline-start:12px;border-inline-start:1px solid var(--gold-line)}
+  .top-in{height:60px;gap:10px}
+  .brand svg{height:22px}
+  .brand-name{font-size:12.6px}
+  .brand-role{font-size:7.6px}
+  .lang button{padding:5px 8px;font-size:10px}
+  .hero{padding-block:34px 30px}
+  h1{max-width:none}
+  .facts{grid-template-columns:1fr 1fr}
+  .fact:last-child{grid-column:1/-1}
+  .pal div{height:44px;font-size:7.4px}
+  .foot{flex-direction:column;align-items:flex-start;gap:10px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#work" data-en="Skip to work">تخطَّ إلى الأعمال</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="محمد بارحمة — الصفحة الرئيسية">
+      <svg viewBox="0 0 208 128" aria-hidden="true"><path d="M14.8 126.0C12.8 124.9 10.0 122.5 8.6 120.7C5.2 116.3 0.0 104.7 0.0 101.7C-0.0 98.2 11.4 75.5 14.1 73.6C17.0 71.6 21.9 71.6 24.5 73.6C25.6 74.4 29.2 80.3 32.5 86.8C39.3 100.2 41.3 101.7 47.5 98.7L51.0 97.0L45.1 108.8C39.1 120.8 35.7 125.1 30.7 126.9C26.3 128.6 18.9 128.1 14.8 126.0ZM97.5 126.1C95.8 125.1 93.3 123.0 91.9 121.4C90.4 119.8 80.0 99.2 68.6 75.5C56.2 49.8 46.9 31.6 45.4 30.3C42.4 27.6 40.9 27.5 37.0 29.5C35.3 30.4 34.0 30.8 34.0 30.5C34.0 30.1 36.7 24.5 40.1 17.9C47.1 4.2 50.4 1.0 58.9 0.2C65.2 -0.4 69.9 1.2 73.8 5.3C75.8 7.4 84.4 24.0 98.0 52.0C110.6 78.0 120.1 96.4 121.6 97.8C124.5 100.4 127.7 100.6 130.8 98.4C132.0 97.6 133.0 97.1 133.0 97.5C133.0 98.5 122.8 118.5 120.8 121.3C116.3 127.6 104.0 130.2 97.5 126.1ZM171.3 125.5C169.0 124.1 166.3 121.5 165.2 119.7C164.1 118.0 154.1 97.6 143.0 74.5C131.3 49.9 121.8 31.6 120.4 30.3C117.5 27.6 115.6 27.5 111.8 29.4C110.2 30.2 109.0 30.7 109.0 30.4C109.0 30.2 111.7 24.6 115.0 17.9C120.4 7.3 121.6 5.6 125.7 3.0C133.4 -1.9 143.2 -0.8 149.2 5.6C150.7 7.2 161.3 28.1 172.9 52.0C184.5 75.9 194.6 96.2 195.4 97.2C197.7 99.8 201.5 100.4 205.0 98.7C206.6 97.8 208.0 97.4 208.0 97.7C208.0 97.9 205.2 103.6 201.9 110.2C196.5 120.7 195.2 122.6 191.2 125.1C185.1 129.0 177.4 129.1 171.3 125.5Z" fill="currentColor" fill-rule="evenodd"/></svg>
+      <span class="brand-txt">
+        <span class="brand-name">MOHAMMED</span>
+        <span class="brand-role">UX/UI DESIGNER &amp; DEVELOPER</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="التنقل">
+      <a href="#work" data-en="Work">الأعمال</a>
+      <a href="#status" data-en="Status">حالة العمل</a>
+      <a href="#about" data-en="About">عنّي</a>
+      <a href="#contact" data-en="Contact">تواصل</a>
+    </nav>
+    <div class="lang" role="group" aria-label="اللغة">
+      <button type="button" id="btn-ar" aria-pressed="true">ع</button>
+      <button type="button" id="btn-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="kicker"><span class="dot"></span><span>AVAILABLE · OPEN TO WORK</span><span class="rule"></span></div>
+        <h1 data-en="Interfaces people read instantly,<br><em>identities they keep.</em>">أصمّم واجهات تُفهم،<br><em>وهوية تُذكر.</em></h1>
+        <p class="hero-sub" data-en="Three years in Figma, working between user experience, interface and visual identity. I take a product from the first question to a file a developer can build on.">
+          ثلاث سنوات على فيغما، أعمل بين تجربة المستخدم والواجهة والهوية البصرية.
+          آخذ المنتج من أول سؤال إلى ملف يقدر المطوّر يبني عليه.
+        </p>
+        <div class="cta">
+          <a class="btn btn-gold" href="#work" data-en="Selected work">
+            الأعمال المختارة
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#contact" data-en="Get in touch">تواصل معي</a>
+        </div>
+        <div class="hero-meta">
+          <span><b data-en="Makkah, Saudi Arabia">مكة المكرمة، السعودية</b></span>
+          <span class="sep"></span>
+          <span data-en="3 years on Figma">٣ سنوات على فيغما</span>
+          <span class="sep"></span>
+          <span data-en="B.Sc. Information Technology — MidOcean">تقنية معلومات — ميد أوشن</span>
+          <span class="sep"></span>
+          <span class="mono">AR / EN</span>
+        </div>
+      </div>
+      <div class="spec" aria-hidden="true">
+        <span class="spec-cap2">M · 001</span>
+        <span class="spec-tag">IDENTITY</span>
+        <svg class="spec-mark" viewBox="0 0 208 128"><path d="M14.8 126.0C12.8 124.9 10.0 122.5 8.6 120.7C5.2 116.3 0.0 104.7 0.0 101.7C-0.0 98.2 11.4 75.5 14.1 73.6C17.0 71.6 21.9 71.6 24.5 73.6C25.6 74.4 29.2 80.3 32.5 86.8C39.3 100.2 41.3 101.7 47.5 98.7L51.0 97.0L45.1 108.8C39.1 120.8 35.7 125.1 30.7 126.9C26.3 128.6 18.9 128.1 14.8 126.0ZM97.5 126.1C95.8 125.1 93.3 123.0 91.9 121.4C90.4 119.8 80.0 99.2 68.6 75.5C56.2 49.8 46.9 31.6 45.4 30.3C42.4 27.6 40.9 27.5 37.0 29.5C35.3 30.4 34.0 30.8 34.0 30.5C34.0 30.1 36.7 24.5 40.1 17.9C47.1 4.2 50.4 1.0 58.9 0.2C65.2 -0.4 69.9 1.2 73.8 5.3C75.8 7.4 84.4 24.0 98.0 52.0C110.6 78.0 120.1 96.4 121.6 97.8C124.5 100.4 127.7 100.6 130.8 98.4C132.0 97.6 133.0 97.1 133.0 97.5C133.0 98.5 122.8 118.5 120.8 121.3C116.3 127.6 104.0 130.2 97.5 126.1ZM171.3 125.5C169.0 124.1 166.3 121.5 165.2 119.7C164.1 118.0 154.1 97.6 143.0 74.5C131.3 49.9 121.8 31.6 120.4 30.3C117.5 27.6 115.6 27.5 111.8 29.4C110.2 30.2 109.0 30.7 109.0 30.4C109.0 30.2 111.7 24.6 115.0 17.9C120.4 7.3 121.6 5.6 125.7 3.0C133.4 -1.9 143.2 -0.8 149.2 5.6C150.7 7.2 161.3 28.1 172.9 52.0C184.5 75.9 194.6 96.2 195.4 97.2C197.7 99.8 201.5 100.4 205.0 98.7C206.6 97.8 208.0 97.4 208.0 97.7C208.0 97.9 205.2 103.6 201.9 110.2C196.5 120.7 195.2 122.6 191.2 125.1C185.1 129.0 177.4 129.1 171.3 125.5Z" fill="currentColor" fill-rule="evenodd"/></svg>
+        <span class="spec-cap">IBM PLEX SANS ARABIC · SPACE GROTESK</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="status">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <span class="sec-label">STATUS</span>
+        <span class="sec-line"></span>
+      </div>
+      <div class="status rv">
+        <div class="status-grid">
+          <div>
+            <div class="fact-k" style="margin-bottom:12px">SPONSORSHIP</div>
+            <h2 data-en="I need a <span>sponsorship transfer</span>.">أحتاج <span>نقل كفالة</span>.</h2>
+            <p class="tiny" style="margin-top:10px" data-en="Stated up front, because every employer needs to know it.">
+              أقولها من البداية، لأن كل جهة عمل تحتاج تعرفها.
+            </p>
+            <p class="tiny" style="color:#C9AC63;margin-top:14px" data-en="How it goes: the employer opens the request, my father approves, I sign, and the new residency is issued.">
+              كيف تمشي: جهة العمل تفتح الطلب، الوالد يوافق، أنا أوقّع، وتصدر إقامة جديدة.
+            </p>
+          </div>
+          <div>
+            <p data-en="I am Yemeni, born and raised in Saudi Arabia, and working here. My residency is currently held by my father, so a new employer starts the transfer — a routine procedure that the employer opens and I sign. My passport is valid and its data is up to date; the residency renewal is in progress.">
+              أنا يمني، مولود وترعرعت في السعودية، وأعمل فيها. إقامتي حاليًا على الوالد، فأي جهة عمل تبدأ نقل الكفالة —
+              إجراء نظامي معتاد، تفتحه جهة العمل وأنا أوقّع عليه. جوازي ساري وبياناته محدّثة، وتجديد الإقامة إجراء جارٍ.
+            </p>
+            <p data-en="Ready to start immediately, and I will relocate to any city in the Kingdom — Riyadh, Jeddah, the Eastern Province or Yanbu.">
+              جاهز للبدء فورًا، وأتنقّل لأي مدينة داخل المملكة: الرياض، جدة، الشرقية، أو ينبع.
+            </p>
+            <div class="facts">
+              <div class="fact"><div class="fact-k">NATIONALITY</div><div class="fact-v" data-en="Yemeni">يمني</div></div>
+              <div class="fact"><div class="fact-k">BASED IN</div><div class="fact-v" data-en="Makkah">مكة المكرمة</div></div>
+              <div class="fact"><div class="fact-k">START</div><div class="fact-v" data-en="Immediately">فورًا</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <span class="sec-label">SELECTED WORK</span>
+        <span class="sec-line"></span>
+      </div>
+      <p class="sec-note" data-en="Four projects, from the first question to the delivered file. Only real work: where a project has no visual file, the section shows the thinking instead of a mockup.">
+        أربعة أعمال، من أول سؤال إلى الملف المسلَّم. أعمال حقيقية فقط: أي مشروع ما عنده ملف بصري، يظهر تفكيره بدل صورة مُصنَّعة.
+      </p>
+
+      <article class="proj proj-feat rv">
+        <div class="feat-head">
+          <div class="proj-top"><span class="proj-idx">01</span><span class="proj-kind">PLATFORM · 2026</span></div>
+          <h3 data-en="Masar — direct trade between factories and merchants">مسار — تجارة مباشرة بين المصنع والتاجر</h3>
+          <p class="proj-role" data-en="Founder · product design, identity, first build">المؤسس · تصميم المنتج والهوية والنسخة الأولى</p>
+        </div>
+        <div class="shot feat"><img src="masar.webp" alt="واجهة مسار الرئيسية: عرض مباشر للاستيراد بسعر المصنع، مع شريط مؤشرات" loading="lazy"></div>
+        <p class="shot-cap" data-en="The live home screen, as it runs today (sample data).">الواجهة الرئيسية كما تعمل الآن (بيانات تجريبية).</p>
+        <div class="feat-cols">
+          <div class="blk">
+            <div class="blk-k">THE PROBLEM</div>
+            <p data-en="A Saudi merchant buys from a middleman who has never seen the factory, and the factory never knows who sells its goods. An order passes through three or four parties; each adds a margin, time and risk, and nobody at the end of the chain sees the real price or the delivery date.">
+              التاجر السعودي يشتري من وسيط ما يعرف المصنع، والمصنع ما يعرف من يبيع له. الطلب يمر عبر ثلاث أو أربع جهات،
+              وكل جهة تضيف هامشًا ووقتًا ومخاطرة، وما يوصل أحدًا في نهاية السلسلة صورة كاملة عن السعر الحقيقي أو موعد التسليم.
+            </p>
+          </div>
+          <div>
+            <div class="blk">
+              <div class="blk-k">WHAT I DID</div>
+              <ul>
+                <li data-en="Designed three role-based portals: admin, merchant, and factory manager.">صمّمت ثلاث بوابات حسب الدور: الإدارة، التاجر، ومدير المصنع.</li>
+                <li data-en="Built a bilingual catalogue (Arabic and Chinese) with a verification path before a factory is listed.">كتالوج موحّد بالعربية والصينية، ومسار تحقق من المصنع قبل إدراجه.</li>
+                <li data-en="Wrote the identity, the project file and the financial model, and ran the demand survey myself.">هوية بصرية، وملف مشروع، ونموذج مالي، واستبيان طلب أدرته بنفسي.</li>
+                <li data-en="Shipped the first working version on React, Firebase and Gemini through Google AI Studio.">أطلقت النسخة الأولى على React وFirebase وGemini عبر Google AI Studio.</li>
+              </ul>
+            </div>
+            <div class="blk">
+              <div class="blk-k">WHERE IT STANDS</div>
+              <p data-en="The first version runs today; the factory base is still being built, across five priority categories, with a target of 30 factories and 10 verified by January 2027.">
+                النسخة الأولى تعمل الآن، وقاعدة المصانع تحت التأسيس عبر خمس فئات أولوية، بهدف ٣٠ مصنعًا و١٠ موثّقة حتى يناير ٢٠٢٧.
+              </p>
+            </div>
+            <div class="tags"><span class="tag">PRODUCT</span><span class="tag">UX</span><span class="tag">IDENTITY</span><span class="tag">REACT · FIREBASE</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj rv">
+        <div>
+          <div class="proj-top"><span class="proj-idx">02</span><span class="proj-kind">CONCEPT · 2026</span></div>
+          <h3 data-en="Moodle — a different courses page">مودل — صفحة مواد بشكل ثانٍ</h3>
+          <p class="proj-role" data-en="Research and design · independent concept">بحث وتصميم · تصور مستقل</p>
+          <div class="blk">
+            <div class="blk-k">SCOPE</div>
+            <p data-en="An independent concept for the courses page of my university's Moodle. Not affiliated with the university, no access to their system or student data.">
+              تصور مستقل لصفحة المواد في مودل جامعتي. غير مرتبط بالجامعة، وبدون أي وصول لنظامهم أو بيانات الطلاب.
+            </p>
+          </div>
+          <div class="blk">
+            <div class="blk-k">WHAT STUDENTS SAID</div>
+            <p data-en="Three classmates, three repeated answers: information scattered across files and lectures, no single place that says what is due now, and no sense of progress through the term.">
+              ثلاثة زملاء، وثلاث إجابات متكررة: المعلومات مبعثرة بين الملفات والمحاضرات، وما فيه مكان واحد يقول «هذا المطلوب الآن»،
+              وما فيه إحساس بالتقدم خلال الترم.
+            </p>
+          </div>
+          <div class="blk">
+            <div class="blk-k">OUTCOME</div>
+            <p data-en="I built the interface myself in Figma in dark mode, sent it to the university, and it opened a conversation with the relevant department.">
+              بنيت الواجهة بنفسي في فيغما بالوضع الداكن، وأرسلتها للجامعة، وفتحت نقاشًا مع القسم المختص.
+            </p>
+          </div>
+          <div class="tags"><span class="tag">RESEARCH</span><span class="tag">WIREFRAME</span><span class="tag">UI · DARK</span></div>
+        </div>
+        <div>
+          <div class="proc">
+            <div class="proc-h"><span class="mono">FROM WORDS TO DECISIONS</span><span class="n">3 → 3</span></div>
+            <div class="row">
+              <span class="q" data-en="“Everything is spread across files and lectures.”">«كل شي مبعثر بين الملفات والمحاضرات.»</span>
+              <span class="arrow">→</span>
+              <span class="a" data-en="One course home: files, lectures and tasks in one column.">صفحة مادة واحدة: الملفات والمحاضرات والمهام في عمود واحد.</span>
+            </div>
+            <div class="row">
+              <span class="q" data-en="“I only find out from notifications — sometimes late.”">«أعرف من الإشعارات بس — وأحيانًا متأخر.»</span>
+              <span class="arrow">→</span>
+              <span class="a" data-en="A “due now” panel at the top of the page, before anything else.">لوحة «المطلوب الآن» أعلى الصفحة، قبل أي شي ثاني.</span>
+            </div>
+            <div class="row">
+              <span class="q" data-en="“I don't feel like I'm moving forward.”">«ما أحس إني أتقدّم.»</span>
+              <span class="arrow">→</span>
+              <span class="a" data-en="A “continue” button that returns to the last stopping point, with progress per course.">زر «كمّل» يرجعك لآخر نقطة توقفت عندها، مع نسبة تقدم لكل مادة.</span>
+            </div>
+          </div>
+          <p class="shot-cap" data-en="The decision path, not a final screen. The Figma file is available on request.">
+            مسار القرار، وليس شاشة نهائية. ملف فيغما متاح عند الطلب.
+          </p>
+        </div>
+      </article>
+      <article class="proj rv">
+        <div>
+          <div class="proj-top"><span class="proj-idx">03</span><span class="proj-kind">PUBLICATION · 2026</span></div>
+          <h3 data-en="UXMinds — an Arabic UX publication">UXMinds — مجلة عربية في تجربة المستخدم</h3>
+          <p class="proj-role" data-en="Launch, identity and design system">التأسيس والهوية ونظام التصميم</p>
+          <div class="blk">
+            <div class="blk-k">THE IDEA</div>
+            <p data-en="Arabic UX content is thin and mostly translated. UXMinds publishes decisions a designer can apply the same day — type, accessibility, design-system documentation — not news summaries.">
+              المحتوى العربي في تجربة المستخدم قليل، وأغلبه مترجم. UXMinds تنشر قرارات يقدر المصمم يطبّقها في نفس اليوم —
+              الخط، الوصولية، توثيق نظام التصميم — لا ملخصات أخبار.
+            </p>
+          </div>
+          <div class="blk">
+            <div class="blk-k">THE SYSTEM</div>
+            <ul>
+              <li data-en="Monochrome palette with one accent at 10%: gold #C2A14D over near-black #0B0B0F.">لوحة أحادية مع لون واحد بنسبة ١٠٪: ذهبي <span class="mono">#C2A14D</span> على أسود <span class="mono">#0B0B0F</span>.</li>
+              <li data-en="Three typefaces with one job each: IBM Plex Sans Arabic for text, Space Grotesk for Latin display, Space Mono for labels.">ثلاث خطوط لكل واحد وظيفة: IBM Plex Sans Arabic للنص، Space Grotesk للعناوين اللاتينية، Space Mono للتسميات.</li>
+              <li data-en="Components built on colour and spacing variables: cards, chips, rules, section labels, a type-specimen block.">مكونات مبنية على متغيّرات لونية ومسافات: بطاقات، شرائح، فواصل، تسميات أقسام، وبلوك لعرض الخط.</li>
+            </ul>
+          </div>
+          <div class="blk">
+            <div class="blk-k">PUBLISHED</div>
+            <p data-en="Three long-form pieces in December 2026: accessibility vs. the speed of AI, design-system docs an AI agent can read, and Arabic typography decisions.">
+              ثلاث مقالات في ديسمبر ٢٠٢٦: الوصولية مقابل سرعة الذكاء الاصطناعي، وثائق نظام تصميم يفهمها الوكيل الذكي، وقرارات الخط العربي.
+            </p>
+          </div>
+          <div class="tags"><span class="tag">IDENTITY</span><span class="tag">DESIGN SYSTEM</span><span class="tag">RTL</span><span class="tag">EDITORIAL</span></div>
+          <p class="tiny"><a href="https://uxmindsblog.blogspot.com" target="_blank" rel="noopener" style="border-bottom:1px solid var(--gold-line);color:var(--gold-2)" class="mono">uxmindsblog.blogspot.com</a></p>
+        </div>
+        <div>
+          <div class="shot"><img src="uxminds.webp" alt="الصفحة الرئيسية لمجلة UXMinds: بلوك عرض الخط بجانب العنوان، وبطاقات المقالات" loading="lazy"></div>
+          <p class="shot-cap" data-en="The live home page: type specimen beside the headline, article cards below.">الصفحة الرئيسية كما هي الآن: بلوك الخط بجانب العنوان، وبطاقات المقالات تحته.</p>
+          <div class="pal" aria-hidden="true">
+            <div style="background:#0B0B0F;color:#C7C7CE">#0B0B0F</div>
+            <div style="background:#C2A14D;color:#0B0B0F">#C2A14D</div>
+            <div style="background:#E4D2A0;color:#0B0B0F">#E4D2A0</div>
+            <div style="background:#9A7E36;color:#F5F5F7">#9A7E36</div>
+            <div style="background:#F5F5F7;color:#0B0B0F">#F5F5F7</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj rv">
+        <div>
+          <div class="proj-top"><span class="proj-idx">04</span><span class="proj-kind">PRINT · 2026</span></div>
+          <h3 data-en="Annual report — a design sample">تقرير سنوي — نموذج تصميمي</h3>
+          <p class="proj-role" data-en="Editorial design and typesetting">تصميم التقرير وتنسيقه</p>
+          <div class="blk">
+            <div class="blk-k">THE BRIEF</div>
+            <p data-en="A twelve-page annual report in eight sections, in Arabic, built to be read as one continuous document rather than a set of slides.">
+              تقرير سنوي من اثنتي عشرة صفحة وثمانية أقسام، بالعربية، مصمّم ليُقرأ كمستند واحد متصل لا كمجموعة شرائح.
+            </p>
+          </div>
+          <div class="blk">
+            <div class="blk-k">THE GRID</div>
+            <ul>
+              <li data-en="One twelve-column grid for every page.">شبكة واحدة من ١٢ عمودًا لكل صفحة.</li>
+              <li data-en="18 mm margins and a 6 mm baseline.">هوامش ١٨ ملم وأرضية خط ٦ ملم.</li>
+              <li data-en="Numbers set in a fixed tabular style so figures line up across pages.">الأرقام بنمط جدولي ثابت لتتراصف بين الصفحات.</li>
+            </ul>
+          </div>
+          <div class="blk">
+            <div class="blk-k">DISCLOSURE</div>
+            <p data-en="This report is a design sample prepared to show design work. All figures and indicators in it are illustrative and are not real operating data.">
+              هذا التقرير نموذج تصميمي أُعدّ لعرض أعمال التصميم. جميع الأرقام والمؤشرات فيه توضيحية، وليست بيانات تشغيلية حقيقية.
+            </p>
+          </div>
+          <div class="tags"><span class="tag">EDITORIAL</span><span class="tag">GRID</span><span class="tag">ARABIC TYPE</span><span class="tag">PRINT</span></div>
+        </div>
+        <div>
+          <div class="shot" style="max-width:440px"><img src="report.webp" alt="غلاف التقرير السنوي: نموذج تصميمي، الأرقام توضيحية" loading="lazy"></div>
+          <p class="shot-cap" data-en="Cover — design sample, figures illustrative.">الغلاف — نموذج تصميمي، الأرقام توضيحية.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="sec about" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <span class="sec-label">ABOUT</span>
+        <span class="sec-line"></span>
+      </div>
+      <div class="about-grid">
+        <div class="rv">
+          <p data-en="I'm Mohammed, a designer based in Makkah. I started freelance design in 2020, and I now work between user experience, interface and visual identity: Figma every day, Affinity for graphic work.">
+            أنا محمد، مصمم مقيم في مكة المكرمة. بدأت التصميم الحر في ٢٠٢٠، وأعمل الآن بين تجربة المستخدم والواجهة والهوية البصرية:
+            فيغما كل يوم، وAffinity للجرافيك.
+          </p>
+          <p data-en="I study Information Technology at MidOcean University (second year) and Business Administration at University of the People. What I care about in a product is simple: does the person using it know what to do next.">
+            أدرس تقنية المعلومات في جامعة ميد أوشن (السنة الثانية)، وإدارة الأعمال في جامعة الشعب.
+            الشي اللي يهمني في أي منتج بسيط: هل الشخص اللي يستخدمه يعرف وش الخطوة اللي بعدها؟
+          </p>
+          <dl class="kv">
+            <dt>TOOLS</dt>
+            <dd data-en="Figma (components, auto layout, variants, variables) · Affinity Designer &amp; Photo · HTML/CSS · Firebase · Google AI Studio · Git">فيغما (مكونات، أوتو ليّاوت، فاريانتس، متغيرات) · Affinity Designer وPhoto · HTML/CSS · Firebase · Google AI Studio · Git</dd>
+            <dt>STUDY</dt>
+            <dd data-en="B.Sc. Information Technology, MidOcean University (in progress) · Business Administration, University of the People">بكالوريوس تقنية المعلومات — جامعة ميد أوشن (مستمر) · إدارة الأعمال — جامعة الشعب</dd>
+            <dt>LANGUAGES</dt>
+            <dd data-en="Arabic (native) · English (intermediate speaking, advanced writing)">العربية (اللغة الأم) · الإنجليزية (محادثة متوسطة، كتابة متقدمة)</dd>
+            <dt>NOW</dt>
+            <dd data-en="Looking for a full-time UX/UI or product design role, or a design role I can grow into.">أبحث عن دوام كامل في UX/UI أو تصميم المنتجات، أو وظيفة تصميم أقدر أنمو فيها.</dd>
+          </dl>
+        </div>
+        <div class="rv">
+          <div class="principles">
+            <div class="pr"><span class="n">01</span><div><b data-en="Ask before drawing">أسأل قبل ما أرسم</b><span data-en="Who uses this, and what do they already know? The answer usually removes half the screen.">مين يستخدم هذا، ووش يعرف عنه؟ الإجابة عادة تحذف نص الشاشة.</span></div></div>
+            <div class="pr"><span class="n">02</span><div><b data-en="One decision per screen">قرار واحد لكل شاشة</b><span data-en="A screen that asks for two things gets neither done well.">الشاشة اللي تطلب شيئين ما تنجز ولا واحد فيهم صح.</span></div></div>
+            <div class="pr"><span class="n">03</span><div><b data-en="Hand off a file, not a picture">أسلّم ملف، لا صورة</b><span data-en="Named layers, real states, and specs a developer can build on without guessing.">طبقات مسمّاة، وحالات حقيقية، ومواصفات يقدر المطوّر يبني عليها بلا تخمين.</span></div></div>
+          </div>
+          <div class="tl">
+            <div class="tl-row"><span class="tl-y">2020</span><span class="tl-t" data-en="First freelance design work.">أول عمل تصميم حر.</span></div>
+            <div class="tl-row"><span class="tl-y">2023</span><span class="tl-t" data-en="Figma becomes the daily tool: interface work and design systems.">فيغما تصير الأداة اليومية: عمل الواجهات وأنظمة التصميم.</span></div>
+            <div class="tl-row"><span class="tl-y">2026</span><span class="tl-t" data-en="Masar, the Moodle concept, and launching UXMinds.">مسار، وتصور مودل، وإطلاق UXMinds.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <span class="sec-label">CONTACT</span>
+        <span class="sec-line"></span>
+      </div>
+      <div class="contact">
+        <div class="rv">
+          <h2 data-en="Let's talk.">خلّنا نتكلم.</h2>
+          <p class="lead" data-en="For a role or a project, calling or messaging directly is faster than a form. I answer the same day.">
+            لوظيفة أو مشروع، الاتصال أو الرسالة المباشرة أسرع من أي نموذج. أرد في نفس اليوم.
+          </p>
+          <div class="cta">
+            <a class="btn btn-gold" href="tel:+966568709781" data-en="Call now">اتصل الآن
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5c0 8 7 15 15 15l2-4-4-2-2 2a15 15 0 0 1-7-7l2-2-2-4z"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="mailto:mohammed98barahmah@gmail.com?subject=UX%2FUI%20role" data-en="Send an email">أرسل بريدًا</a>
+          </div>
+        </div>
+        <div class="rv">
+          <div class="links">
+            <a class="link" href="tel:+966568709781">
+              <span class="link-k">PHONE</span>
+              <span style="display:flex;align-items:center;gap:10px"><span class="link-v">0568 709 781</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></span>
+            </a>
+            <a class="link" href="mailto:mohammed98barahmah@gmail.com">
+              <span class="link-k">EMAIL</span>
+              <span style="display:flex;align-items:center;gap:10px"><span class="link-v">mohammed98barahmah@gmail.com</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></span>
+            </a>
+            <a class="link" href="https://www.behance.net/mohammedalkendi1" target="_blank" rel="noopener">
+              <span class="link-k">BEHANCE</span>
+              <span style="display:flex;align-items:center;gap:10px"><span class="link-v">behance.net/mohammedalkendi1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></span>
+            </a>
+            <a class="link" href="https://uxmindsblog.blogspot.com" target="_blank" rel="noopener">
+              <span class="link-k">BLOG</span>
+              <span style="display:flex;align-items:center;gap:10px"><span class="link-v">uxmindsblog.blogspot.com</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></span>
+            </a>
+            <a class="link" href="https://x.com/malkendi98" target="_blank" rel="noopener">
+              <span class="link-k">X</span>
+              <span style="display:flex;align-items:center;gap:10px"><span class="link-v">@malkendi98</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></span>
+            </a>
+          </div>
+          <p class="tiny" data-en="Available for full-time work · sponsorship transfer needed · will relocate anywhere in Saudi Arabia">
+            متاح لدوام كامل · نقل كفالة مطلوب · أتنقّل لأي مدينة في السعودية
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <svg viewBox="0 0 208 128" aria-hidden="true"><path d="M14.8 126.0C12.8 124.9 10.0 122.5 8.6 120.7C5.2 116.3 0.0 104.7 0.0 101.7C-0.0 98.2 11.4 75.5 14.1 73.6C17.0 71.6 21.9 71.6 24.5 73.6C25.6 74.4 29.2 80.3 32.5 86.8C39.3 100.2 41.3 101.7 47.5 98.7L51.0 97.0L45.1 108.8C39.1 120.8 35.7 125.1 30.7 126.9C26.3 128.6 18.9 128.1 14.8 126.0ZM97.5 126.1C95.8 125.1 93.3 123.0 91.9 121.4C90.4 119.8 80.0 99.2 68.6 75.5C56.2 49.8 46.9 31.6 45.4 30.3C42.4 27.6 40.9 27.5 37.0 29.5C35.3 30.4 34.0 30.8 34.0 30.5C34.0 30.1 36.7 24.5 40.1 17.9C47.1 4.2 50.4 1.0 58.9 0.2C65.2 -0.4 69.9 1.2 73.8 5.3C75.8 7.4 84.4 24.0 98.0 52.0C110.6 78.0 120.1 96.4 121.6 97.8C124.5 100.4 127.7 100.6 130.8 98.4C132.0 97.6 133.0 97.1 133.0 97.5C133.0 98.5 122.8 118.5 120.8 121.3C116.3 127.6 104.0 130.2 97.5 126.1ZM171.3 125.5C169.0 124.1 166.3 121.5 165.2 119.7C164.1 118.0 154.1 97.6 143.0 74.5C131.3 49.9 121.8 31.6 120.4 30.3C117.5 27.6 115.6 27.5 111.8 29.4C110.2 30.2 109.0 30.7 109.0 30.4C109.0 30.2 111.7 24.6 115.0 17.9C120.4 7.3 121.6 5.6 125.7 3.0C133.4 -1.9 143.2 -0.8 149.2 5.6C150.7 7.2 161.3 28.1 172.9 52.0C184.5 75.9 194.6 96.2 195.4 97.2C197.7 99.8 201.5 100.4 205.0 98.7C206.6 97.8 208.0 97.4 208.0 97.7C208.0 97.9 205.2 103.6 201.9 110.2C196.5 120.7 195.2 122.6 191.2 125.1C185.1 129.0 177.4 129.1 171.3 125.5Z" fill="currentColor" fill-rule="evenodd"/></svg>
+      <span>MOHAMMED / UX/UI DESIGNER &amp; DEVELOPER</span>
+    </div>
+    <small data-en="Designed and hand-built, 2026 · Makkah">صُمّم وبُني باليد، ٢٠٢٦ · مكة المكرمة</small>
+  </div>
+</footer>
+
+<style>[id]{scroll-margin-top:84px}</style>
+<script>
+(function(){
+  var root=document.documentElement;
+  root.className += ' js';
+  var els=[].slice.call(document.querySelectorAll('[data-en]'));
+  els.forEach(function(el){ el.setAttribute('data-ar', el.innerHTML); });
+  var titleAr=document.title;
+  var titleEn='Mohammed Barahmah — UX/UI Designer';
+  function apply(lang){
+    var en = lang==='en';
+    els.forEach(function(el){
+      el.innerHTML = en ? el.getAttribute('data-en') : el.getAttribute('data-ar');
+    });
+    root.setAttribute('lang', en?'en':'ar');
+    root.setAttribute('dir', en?'ltr':'rtl');
+    document.title = en ? titleEn : titleAr;
+    document.getElementById('btn-ar').setAttribute('aria-pressed', String(!en));
+    document.getElementById('btn-en').setAttribute('aria-pressed', String(en));
+    try{ localStorage.setItem('mb-lang', lang); }catch(e){}
+  }
+  document.getElementById('btn-ar').addEventListener('click', function(){ apply('ar'); });
+  document.getElementById('btn-en').addEventListener('click', function(){ apply('en'); });
+  var saved=null;
+  try{ saved=localStorage.getItem('mb-lang'); }catch(e){}
+  if(saved==='en'){ apply('en'); }
+
+  var items=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    },{rootMargin:'0px 0px -8% 0px', threshold:.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
